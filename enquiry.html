@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enquiry | Golden City Crown, Muscat, Oman</title><meta name="description" content="Send an enquiry or request a price from Golden City Crown, Muscat, Oman."><link rel="canonical" href="https://www.golden-ccs.com/enquiry.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/parts.css"></head><body>
+<header><div class="w"><a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18l-1.5-10-4.5 4-3-6-3 6-4.5-4z"/><path d="M3 21h18"/></svg>Golden City Crown</a>
+<nav><a href="/#products">Products</a><a href="/oil-and-gas.html">Oil &amp; Gas</a><a href="/#cargo">Cargo</a><a href="/#contact">Contact</a></nav></div></header><main class="w"><div style="max-width:720px;padding:30px 0 50px"><p class="crumb"><a href="/">Home</a> › Enquiry</p>
+<h1 id="eqh">Send us your enquiry</h1><p class="meta">Fill in your details and we will reply by email with a priced quotation.</p>
+<form class="rq" id="eqf" action="https://formsubmit.co/info@golden-ccs.com" method="POST">
+<input type="hidden" name="_subject" id="eqs" value="Website enquiry"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://www.golden-ccs.com/thanks.html">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div class="two"><label>Your name<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label></div>
+<div class="two"><label>Your email<input name="email" type="email" required autocomplete="email"></label><label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel"></label></div>
+<label>Subject<input name="subject" id="eqsub" value="General enquiry"></label>
+<label>Enquiry details (items, part numbers, quantities, vehicle / VIN)<textarea name="message" id="eqm" rows="6" required></textarea></label>
+<button class="btn p" type="submit">Send enquiry</button></form></div>
+<script>
+{
+let d={};try{d=JSON.parse(localStorage.getItem('gcc-enquiry')||'{}')}catch(_){}
+const q=new URLSearchParams(location.search),sub=q.get('subject')||d.subject||'General enquiry',item=q.get('item')||d.msg||'';
+document.getElementById('eqsub').value=sub;document.getElementById('eqs').value='Website enquiry – '+sub;
+if(item)document.getElementById('eqm').value=item.replace(/^Request for price: /,'')+'\nQuantity: ';
+if(sub!=='General enquiry')document.getElementById('eqh').textContent='Request for price';
+document.getElementById('eqsub').addEventListener('input',e=>{document.getElementById('eqs').value='Website enquiry – '+e.target.value});
+}
+</script></main><footer><div class="w"><b>Golden City Crown Services and Trade</b> · Muscat, Sultanate of Oman · +968 9987 9990 · sales@golden-ccs.com · CR 1032932 · VAT OM1100374070</div></footer><script src="/assets/contact.js"></script></body></html>
