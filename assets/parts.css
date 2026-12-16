@@ -20,7 +20,7 @@ form.rq label{font:600 14px Montserrat,Arial,sans-serif;display:grid;gap:5px}for
 .card:hover{border-color:var(--gold)}.card b{font-family:Montserrat,Arial,sans-serif;color:var(--navy)}.card span{font:600 13px ui-monospace,Menlo,monospace;color:var(--goldt);overflow-wrap:anywhere}.card i{font-style:normal;font-size:13px;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips a{background:var(--sand);border-radius:999px;padding:6px 12px;text-decoration:none;color:var(--ink);font-size:14px}
 footer{background:#151D31;color:#AEB6C6;font-size:14px;padding:24px 0}footer b{color:var(--gold)}
-@media(max-width:760px){.pp,.two{grid-template-columns:1fr}}
+@media(max-width:760px){.pp,.two{grid-template-columns:1fr}}.buy{margin:26px 0 8px;max-width:820px}.buy h2{font-size:20px}.buy p{color:var(--mute);line-height:1.6}
 .oghero{padding:26px 0 6px}.oghero h1{font-size:clamp(28px,4vw,42px)}
 #ogq{font:16px Inter,Arial,sans-serif;min-height:50px;padding:0 16px;border:1px solid var(--line);border-radius:10px;width:100%;margin:8px 0 12px}
 .ogf{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;align-items:center}
