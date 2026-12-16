@@ -4,7 +4,7 @@ h1,h2,h3{font-family:Montserrat,Arial,sans-serif;line-height:1.15;margin:0;color
 .w{max-width:1240px;margin:0 auto;padding:0 20px}
 header{background:var(--navy);border-bottom:4px solid var(--gold)}header .w{display:flex;align-items:center;gap:16px;min-height:62px;flex-wrap:wrap}
 .brand{color:#fff;text-decoration:none;font:800 17px Montserrat,Arial,sans-serif;margin-right:auto;display:flex;gap:8px;align-items:center}
-nav a{color:#D8DCE6;text-decoration:none;font:600 14px Montserrat,Arial,sans-serif;padding:10px 8px}nav a:hover{color:var(--gold)}
+nav a{color:#D8DCE6;text-decoration:none;font:600 14px Montserrat,Arial,sans-serif;padding:10px 8px;flex:0 0 auto;white-space:nowrap}nav a:hover{color:var(--gold)}
 .crumb{font-size:14px;color:var(--mute);margin:22px 0 10px}.crumb a{color:var(--mute)}
 .pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;margin:10px 0 50px}
 .pic{background:var(--navy);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden}
