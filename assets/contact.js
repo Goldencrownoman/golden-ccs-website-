@@ -105,7 +105,7 @@
       '<div class="bb"><button type="button" class="gx" aria-label="Close">×</button><b>Looking for a part?</b><p aria-live="polite"></p>' +
       '<button type="button" class="go">' + WA + 'Chat with our sales team</button></div>';
     document.body.appendChild(el);
-    var msg = 'Send me your vehicle details (make, model, year or VIN) and the parts you need. We deliver to your hand across Oman.';
+    var msg = 'Send me your vehicle details (make, model, year or VIN) and the parts you need. We deliver to your hand across Muscat.';
     var p = el.querySelector('p'), go = el.querySelector('.go');
     function open() { cur = { msg: 'Hello Golden City Crown, I am looking for parts.\nVehicle (make / model / year / VIN): \nParts needed: ', subject: 'Parts enquiry' }; team(false); }
     go.addEventListener('click', open);
