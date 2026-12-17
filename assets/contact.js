@@ -102,10 +102,10 @@
       '<path d="M31 46v-4a19 19 0 0 1 38 0v4" stroke="#C9A227" stroke-width="3" fill="none"/><rect x="28" y="43" width="6" height="10" rx="3" fill="#C9A227"/><rect x="66" y="43" width="6" height="10" rx="3" fill="#C9A227"/><path d="M69 53q0 8-10 8" stroke="#C9A227" stroke-width="2" fill="none"/></svg>';
     var el = document.createElement('div'); el.className = 'gca'; el.setAttribute('role', 'complementary'); el.setAttribute('aria-label', 'Parts assistant');
     el.innerHTML = '<div class="av" title="Chat with our sales team">' + AV + '</div>' +
-      '<div class="bb"><button type="button" class="gx" aria-label="Close">×</button><b>Buy your car parts yourself</b><p aria-live="polite"></p>' +
+      '<div class="bb"><button type="button" class="gx" aria-label="Close">×</button><b>Buy your car parts on your own</b><p aria-live="polite"></p>' +
       '<button type="button" class="go">' + WA + 'Chat with our sales team</button></div>';
     document.body.appendChild(el);
-    var msg = 'No need to go from workshop to workshop. Share the part number, or your car VIN and the parts list. We assist you and deliver to your hand in Muscat, fast.';
+    var msg = 'Share the part number, or your car VIN and the parts list. We assist you and deliver it to your hands in Muscat.';
     var p = el.querySelector('p'), go = el.querySelector('.go');
     function open() { cur = { msg: 'Hello Golden City Crown, I am looking for parts.\nVehicle (make / model / year / VIN): \nParts needed: ', subject: 'Parts enquiry' }; team(false); }
     go.addEventListener('click', open);
