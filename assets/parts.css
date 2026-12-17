@@ -8,7 +8,7 @@ nav a{color:#D8DCE6;text-decoration:none;font:600 14px Montserrat,Arial,sans-ser
 .crumb{font-size:14px;color:var(--mute);margin:22px 0 10px}.crumb a{color:var(--mute)}
 .pp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;margin:10px 0 50px}
 .pic{background:var(--navy);border-radius:14px;aspect-ratio:4/3;display:grid;place-items:center;position:relative;overflow:hidden}
-.pic svg{width:42%;height:auto}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.card.ph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin-bottom:8px}.pp .p2{width:31%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin:10px 2% 0 0;display:inline-block;cursor:zoom-in}.pic svg{width:42%;height:auto}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 h1{font-size:clamp(26px,3.4vw,38px)}.pn{font:700 18px ui-monospace,Menlo,monospace;color:var(--goldt);margin:12px 0 4px;overflow-wrap:anywhere}
 .meta{color:var(--mute);margin:0 0 18px}.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px Montserrat,Arial,sans-serif;text-decoration:none;border:2px solid var(--gold);cursor:pointer;background:var(--gold);color:var(--navy)}
 .btn.o{background:none;color:var(--navy)}
