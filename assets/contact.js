@@ -69,6 +69,58 @@
     var g = e.target.closest('[data-go]');
     if (g) g.getAttribute('data-go') === 'wa' ? team(true) : email();
   });
+
+  // ---- Home-page parts assistant (animated helper) ----
+  (function assistant() {
+    if (!document.querySelector('.hero')) return;
+    try { if (sessionStorage.getItem('gcc-assist-x')) return; } catch (e) {}
+    var css = document.createElement('style');
+    css.textContent =
+      '.gca{position:fixed;left:16px;bottom:16px;z-index:49;display:flex;align-items:flex-end;gap:10px;max-width:min(360px,calc(100vw - 100px));opacity:0;transform:translateY(30px);transition:all .6s cubic-bezier(.2,.8,.2,1);font-family:Inter,Arial,sans-serif}' +
+      '.gca.on{opacity:1;transform:none}' +
+      '.gca .av{flex:0 0 74px;width:74px;height:74px;border-radius:50%;background:#1F2A44;border:3px solid #D4AF37;box-shadow:0 8px 22px #0005;overflow:hidden;cursor:pointer;animation:gcaBob 3s ease-in-out infinite}' +
+      '.gca .av svg{width:100%;height:100%;display:block}.gca .arm{transform-origin:63px 62px;animation:gcaWave 1.6s ease-in-out 1s 3}' +
+      '.gca .bb{position:relative;background:#fff;color:#1F2A44;border-radius:16px 16px 16px 4px;padding:14px 16px 12px;box-shadow:0 10px 30px #0003;border:1px solid #e9e2c9}' +
+      '.gca .bb b{display:block;font:700 15px Montserrat,Arial,sans-serif;margin-bottom:4px}' +
+      '.gca .bb p{margin:0;font-size:14px;line-height:1.45;min-height:3.9em}' +
+      '.gca .bb p i{display:inline-block;width:2px;height:1em;background:#C9A227;vertical-align:-2px;margin-left:1px;animation:gcaBlink 1s steps(1) infinite}' +
+      '.gca .go{margin-top:10px;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;background:#25D366;color:#fff;font:700 13px Montserrat,Arial,sans-serif;border-radius:999px;padding:8px 14px;opacity:0;transform:scale(.9);transition:all .4s}' +
+      '.gca .go.on{opacity:1;transform:none}.gca .go svg{width:16px;height:16px}' +
+      '.gca .gx{position:absolute;top:4px;right:6px;border:0;background:none;font-size:18px;line-height:1;color:#8a93a6;cursor:pointer;padding:4px}' +
+      '.gca.mini .bb{display:none}' +
+      '@keyframes gcaBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}' +
+      '@keyframes gcaWave{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}75%{transform:rotate(14deg)}}' +
+      '@keyframes gcaBlink{50%{opacity:0}}' +
+      '@media (prefers-reduced-motion:reduce){.gca,.gca *{animation:none!important;transition:none!important}}' +
+      '@media(max-width:560px){.gca .av{flex-basis:60px;width:60px;height:60px}.gca .bb p{font-size:13px}}';
+    document.head.appendChild(css);
+    var AV = '<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#1F2A44"/>' +
+      '<path d="M18 100c2-22 15-32 32-32s30 10 32 32z" fill="#D4AF37"/><path d="M42 68l8 12 8-12" fill="#fff"/>' +
+      '<g class="arm"><path d="M70 74c6-6 9-14 8-24" stroke="#D4AF37" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="78" cy="47" r="6" fill="#E8B98F"/></g>' +
+      '<circle cx="50" cy="44" r="18" fill="#E8B98F"/><path d="M32 42c0-13 8-20 18-20s18 7 18 20c-3-6-9-9-18-9s-15 3-18 9z" fill="#2B2B2B"/>' +
+      '<circle cx="43" cy="45" r="2" fill="#1F2A44"/><circle cx="57" cy="45" r="2" fill="#1F2A44"/><path d="M44 52q6 5 12 0" stroke="#1F2A44" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M31 46v-4a19 19 0 0 1 38 0v4" stroke="#C9A227" stroke-width="3" fill="none"/><rect x="28" y="43" width="6" height="10" rx="3" fill="#C9A227"/><rect x="66" y="43" width="6" height="10" rx="3" fill="#C9A227"/><path d="M69 53q0 8-10 8" stroke="#C9A227" stroke-width="2" fill="none"/></svg>';
+    var el = document.createElement('div'); el.className = 'gca'; el.setAttribute('role', 'complementary'); el.setAttribute('aria-label', 'Parts assistant');
+    el.innerHTML = '<div class="av" title="Chat with our sales team">' + AV + '</div>' +
+      '<div class="bb"><button type="button" class="gx" aria-label="Close">×</button><b>Looking for a part?</b><p aria-live="polite"></p>' +
+      '<button type="button" class="go">' + WA + 'Chat with our sales team</button></div>';
+    document.body.appendChild(el);
+    var msg = 'Send me your vehicle details (make, model, year or VIN) and the parts you need. We deliver to your hand across Oman.';
+    var p = el.querySelector('p'), go = el.querySelector('.go');
+    function open() { cur = { msg: 'Hello Golden City Crown, I am looking for parts.\nVehicle (make / model / year / VIN): \nParts needed: ', subject: 'Parts enquiry' }; team(false); }
+    go.addEventListener('click', open);
+    el.querySelector('.av').addEventListener('click', function () { if (el.classList.contains('mini')) { el.classList.remove('mini'); } else open(); });
+    el.querySelector('.gx').addEventListener('click', function () { el.classList.add('mini'); try { sessionStorage.setItem('gcc-assist-x', '1'); } catch (e) {} });
+    setTimeout(function () {
+      el.classList.add('on');
+      var i = 0, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) { p.textContent = msg; go.classList.add('on'); return; }
+      (function type() {
+        i++; p.innerHTML = esc(msg.slice(0, i)) + '<i></i>';
+        if (i < msg.length) setTimeout(type, 28); else { p.textContent = msg; go.classList.add('on'); }
+      })();
+    }, 1800);
+  })();
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-wa]');
