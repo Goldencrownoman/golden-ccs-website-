@@ -105,7 +105,7 @@
       '<div class="bb"><button type="button" class="gx" aria-label="Close">×</button><b>Buy your car parts on your own</b><p aria-live="polite"></p>' +
       '<button type="button" class="go">' + WA + 'Chat with our sales team</button></div>';
     document.body.appendChild(el);
-    var msg = 'Share the part number, or your car VIN and the parts list. We assist you and deliver it to your hands in Muscat.';
+    var msg = 'Share the part number or your car VIN and parts list. We assist and deliver to your hands in Muscat.';
     var p = el.querySelector('p'), go = el.querySelector('.go');
     function open() { cur = { msg: 'Hello Golden City Crown, I am looking for parts.\nVehicle (make / model / year / VIN): \nParts needed: ', subject: 'Parts enquiry' }; team(false); }
     go.addEventListener('click', open);
