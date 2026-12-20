@@ -71,8 +71,9 @@
   });
 
   // ---- Home-page parts assistant (animated helper) ----
+  var ASSIST_ON = false; // parts assistant switched off for now (owner request 20-Dec-2026); set true to bring it back
   (function assistant() {
-    if (!document.querySelector('.hero')) return;
+    if (!ASSIST_ON || !document.querySelector('.hero')) return;
     try { if (sessionStorage.getItem('gcc-assist-x')) return; } catch (e) {}
     var css = document.createElement('style');
     css.textContent =
