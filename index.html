@@ -136,7 +136,7 @@ nav a{flex:0 0 auto}
 
 <style>
 .mk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.mk span{background:var(--sand);border-radius:999px;padding:5px 12px;font-size:14px}
+.mk a:hover{background:var(--gold,#c9a227);color:#1f2a44}.mk a,.mk span{color:inherit;text-decoration:none;background:var(--sand);border-radius:999px;padding:5px 12px;font-size:14px}
 .pl{columns:3 220px;margin-top:10px}
 </style>
 <section id="parts"><div class="w">
@@ -240,8 +240,8 @@ const og=[
  ['D · Tools & equipment','',['Hydraulic torque and test equipment, slogging wrenches','Pipe wrenches and workshop tools','Injector and nozzle testers, diagnostic tools','Power tools, compressors and pressure washers']]
 ];
 document.getElementById('og').innerHTML=og.map(([t,s,l])=>`<div class="card"><h3>${esc(t)}</h3>${s?`<div style="font-size:14px;margin-bottom:10px;color:#AEB6C6">${esc(s)}</div>`:''}<ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-const mk=[['Light vehicles','Toyota,Nissan,Honda,Hyundai,Kia,Mazda,Mitsubishi,Isuzu D-Max,Subaru,BMW,Volkswagen,MG,Chery,Changan,BYD'],['Trucks & buses','Isuzu NPR / FVR,Hino 300 / 500 / 700,Mitsubishi Canter & Fuso,Toyota Coaster,Nissan Civilian,UD,MAN,Volvo,Sitrak,Kenworth'],['Heavy equipment','CAT,JCB,Bomag,Kubota,Deutz,Cummins,Perkins,Generator & compressor engines']];
-document.getElementById('mkx').innerHTML=mk.map(([t,l])=>`<div class="card"><h3>${esc(t)}</h3><div class="mk">${l.split(',').map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+const MKL={"Toyota": "/make/toyota.html", "Nissan": "/make/nissan.html", "Honda": "/make/honda.html", "Hyundai": "/make/hyundai.html", "Kia": "/?q=Kia#products", "Mazda": "/make/mazda.html", "Mitsubishi": "/make/mitsubishi.html", "Isuzu D-Max": "/make/isuzu.html", "Subaru": "/make/subaru.html", "BMW": "/make/bmw.html", "Volkswagen": "/make/volkswagen.html", "MG": "/make/mg.html", "Chery": "/make/chery.html", "Changan": "/make/changan.html", "BYD": "/make/byd.html", "Isuzu NPR / FVR": "/make/isuzu.html", "Hino 300 / 500 / 700": "/make/hino.html", "Mitsubishi Canter & Fuso": "/make/mitsubishi.html", "Toyota Coaster": "/?q=Coaster#products", "Nissan Civilian": "/make/nissan.html", "UD": "/make/ud-trucks.html", "MAN": "/make/man.html", "Volvo": "/make/volvo.html", "Sitrak": "/make/sitrak.html", "Kenworth": "/make/kenworth.html", "CAT": "/make/cat.html", "JCB": "/make/jcb.html", "Bomag": "/make/bomag.html", "Kubota": "/make/kubota.html", "Deutz": "/?q=Deutz#products", "Cummins": "/make/cummins.html", "Perkins": "/?q=Perkins#products", "Generator & compressor engines": "/?q=generator#products"};const mk=[['Light vehicles','Toyota,Nissan,Honda,Hyundai,Kia,Mazda,Mitsubishi,Isuzu D-Max,Subaru,BMW,Volkswagen,MG,Chery,Changan,BYD'],['Trucks & buses','Isuzu NPR / FVR,Hino 300 / 500 / 700,Mitsubishi Canter & Fuso,Toyota Coaster,Nissan Civilian,UD,MAN,Volvo,Sitrak,Kenworth'],['Heavy equipment','CAT,JCB,Bomag,Kubota,Deutz,Cummins,Perkins,Generator & compressor engines']];
+document.getElementById('mkx').innerHTML=mk.map(([t,l])=>`<div class="card"><h3>${esc(t)}</h3><div class="mk">${l.split(',').map(x=>`<a href="${MKL[x]||'/#products'}">${esc(x)}</a>`).join('')}</div></div>`).join('');
 document.getElementById('pl').innerHTML=['Oil, fuel, air and A/C filters','Clutch kits, cylinders and bearings','Brake pads, shoes, discs and drums','Wheel bearings, hubs and seals','Shocks, arms, ball joints and links','Engine and gearbox mountings','Belts, tensioners and pulleys','Gearbox parts (ZF, WABCO)','Radiators, pumps and A/C parts','Alternators, starters and sensors','Lights, wipers and body parts','Lubricants, coolants and fluids'].map(x=>`<li>${esc(x)}</li>`).join('');
 document.getElementById('why').innerHTML=[['Fast, clear quotations','Priced against your RFQ, with brand and delivery stated line by line.'],['Industry experience','A team that knows oilfield specifications and vehicle part numbers.'],['Genuine & OEM options','Choose the grade that fits the job and the budget.'],['Proper paperwork','Tax invoice, delivery note and PO reference on every supply; credit terms for corporate accounts.']].map(([t,d])=>`<div class="card"><h3>${esc(t)}</h3>${esc(d)}</div>`).join('');
 document.getElementById('sec').innerHTML=['Drilling & well services','Oil & gas production','Fuel marketing','Construction & contracting','Engineering workshops','Fleet & transport','Auto trading'].map(x=>`<span>${esc(x)}</span>`).join('');
@@ -260,6 +260,7 @@ box.addEventListener('input',async()=>{
  const L=P.filter(r=>(r[0]+' '+r[2]+' '+r[3]).toLowerCase().includes(q)||(qn&&n(r[1]).includes(qn))).slice(0,30);
  res.innerHTML=L.map(r=>`<a href="/${r[5]?'oil-gas':'parts'}/${e(r[4])}.html"><b>${e(r[0])}</b>${r[1]?'<span>'+e(r[1])+'</span>':''}<i>${e([r[2],r[3]].filter(Boolean).join(' · '))}</i><em class="rfp">Request for price</em></a>`).join('')||'<p>No match – send us the part number in the form below and we will source it.</p>';
 });
+const _q=new URLSearchParams(location.search).get('q');if(_q){box.value=_q;box.dispatchEvent(new Event('input'));}
 }
 </script>
 <script src="/assets/contact.js"></script></body>
